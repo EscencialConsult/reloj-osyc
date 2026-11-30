@@ -32,20 +32,6 @@ export const calcHsExtra = (planSalStr, salRealStr) => {
   return diff > 0 ? diff : 0
 }
 
-// Turnos sin horario planificado con el que comparar (igual que en Informes)
-export const TURNOS_ESPECIALES = ['Flex', 'Guardia', 'Licencia', 'Vacaciones']
-
-// Minutos extra de UN registro según su turno planificado ("HH:MM → HH:MM").
-// Misma definición que usa Informes (extraPorPersona) para el admin.
-export const horasExtraDeRegistro = (r) => {
-  if (!r.turno || !r.hora_entrada || !r.hora_salida || TURNOS_ESPECIALES.includes(r.turno)) return null
-  const partes = r.turno.split('→')
-  if (partes.length < 2) return null
-  const planSal = partes[1].trim().slice(0, 5)
-  if (!/^\d{2}:\d{2}$/.test(planSal)) return null
-  return calcHsExtra(planSal, r.hora_salida.slice(0, 5))
-}
-
 // Suma de horas de los dos turnos (horario cortado)
 export const horasTotales = (r) => {
   const h1 = calcHs(r.hora_entrada?.slice(0, 5), r.hora_salida?.slice(0, 5))

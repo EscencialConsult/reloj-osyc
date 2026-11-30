@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { PERIODOS, getDateRange, fmtDate } from '../lib/fechas'
-import { horasTotales, horasExtraDeRegistro, fmtHs } from '../lib/calculos'
+import { horasTotales, fmtHs } from '../lib/calculos'
 import { Icon } from '../components/icons.jsx'
 
 export default function MisHoras() {
@@ -24,7 +24,6 @@ export default function MisHoras() {
   }, [per, custom.desde, custom.hasta, dia])
 
   const totalHs = regs.reduce((s, r) => s + (horasTotales(r) || 0), 0)
-  const totalExtraMin = regs.reduce((s, r) => s + (horasExtraDeRegistro(r) || 0), 0)
 
   return (
     <div className="stack">
@@ -56,11 +55,6 @@ export default function MisHoras() {
           <div className="stat-n">{fmtHs(totalHs)}</div>
           <div className="stat-t">Horas trabajadas</div>
         </div>
-        <div className="stat-card">
-          <div className="stat-ic"><Icon.Clock /></div>
-          <div className="stat-n">{totalExtraMin > 0 ? fmtHs(totalExtraMin / 60) : '—'}</div>
-          <div className="stat-t">Horas extra</div>
-        </div>
       </div>
 
       {cargando ? <div className="center-screen" style={{ minHeight: 160 }}><div className="spin" /></div>
@@ -68,11 +62,10 @@ export default function MisHoras() {
           : (
             <div className="card" style={{ overflowX: 'auto', padding: 0 }}>
               <table className="tbl">
-                <thead><tr><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Hs</th><th>Extra</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Hs</th></tr></thead>
                 <tbody>
                   {regs.map(r => {
                     const hs = horasTotales(r)
-                    const extra = horasExtraDeRegistro(r)
                     const hay2 = !!(r.hora_entrada2 || r.hora_salida2)
                     return (
                       <tr key={r.fecha}>
@@ -80,7 +73,6 @@ export default function MisHoras() {
                         <td>{r.hora_entrada?.slice(0, 5) || '—'}{hay2 && <div className="mini2">2º {r.hora_entrada2?.slice(0, 5) || '—'}</div>}</td>
                         <td>{r.hora_salida?.slice(0, 5) || '—'}{hay2 && <div className="mini2">2º {r.hora_salida2?.slice(0, 5) || '—'}</div>}</td>
                         <td><span className="badge aprobado">{hs !== null ? fmtHs(hs) : '—'}</span></td>
-                        <td>{extra ? <span className="badge pendiente">+{extra}m</span> : <span className="muted">—</span>}</td>
                       </tr>
                     )
                   })}

@@ -2048,7 +2048,7 @@ grant execute on function public.verificar_rostro(jsonb) to authenticated;
 -- cooldown) queda exactamente igual. Esto agrega 2 funciones de SOLO LECTURA,
 -- para que el empleado pueda: (a) ver qué va a registrar ANTES de tocar
 -- "Fichar" (y corregirlo si el sistema se equivoca, ej. turnos que cruzan la
--- medianoche), y (b) ver sus propias horas trabajadas/extra.
+-- medianoche), y (b) ver sus propias horas trabajadas.
 --
 -- Por qué así y no "arreglando" la detección automática en fichar(): cambiar
 -- la lógica central de fichar() es más riesgoso (toca geocerca/anti-doble) y
