@@ -28,6 +28,7 @@ const Equipo = reintentar(() => import('./pages/Equipo.jsx'))
 const FicharKiosk = reintentar(() => import('./components/FicharKiosk.jsx'))
 const Home = reintentar(() => import('./pages/Home.jsx'))
 const Fichar = reintentar(() => import('./pages/Fichar.jsx'))
+const MisHoras = reintentar(() => import('./pages/MisHoras.jsx'))
 const Avisos = reintentar(() => import('./pages/Avisos.jsx'))
 const AvisoDetalle = reintentar(() => import('./pages/AvisoDetalle.jsx'))
 const Solicitudes = reintentar(() => import('./pages/Solicitudes.jsx'))
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/fichar" element={<Fichar />} />
           <Route path="/fichar.html" element={<Fichar />} />
+          <Route path="/mis-horas" element={<MisHoras />} />
           <Route path="/avisos" element={<Avisos />} />
           <Route path="/avisos/:id" element={<AvisoDetalle />} />
           <Route path="/equipo" element={<Equipo />} />

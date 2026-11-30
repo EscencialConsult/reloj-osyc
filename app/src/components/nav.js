@@ -5,6 +5,7 @@ import { Icon } from './icons.jsx'
 export const NAV = [
   { to: '/', label: 'Inicio', icon: Icon.Home, end: true },
   { to: '/fichar', label: 'Fichar', icon: Icon.Pin },
+  { to: '/mis-horas', label: 'Mis horas', icon: Icon.Clock },
   { to: '/avisos', label: 'Avisos', icon: Icon.Bell, badge: 'avisos' },
   { to: '/solicitudes', label: 'Solicitudes', icon: Icon.Inbox, badge: 'solicitudes' },
   { to: '/equipo', label: 'Mi equipo', icon: Icon.Users, lider: true },
