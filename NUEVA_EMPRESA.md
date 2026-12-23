@@ -37,7 +37,8 @@ Los arreglos futuros se pasan con: `git checkout <empresa> && git merge main`.
 15. `sql/fase18_aviso_lider_notifica_admin.sql`
 16. `sql/fase19_push_seguro.sql`  (push seguro; **reemplaza a `fase10`** — después cargá `app_secrets`, ver `README_push.md`)
 17. `sql/fase22_verificar_rostro.sql`  (verificación facial del lado del servidor)
-18. `sql/fase20_rls.sql`  ← **ÚLTIMO Y OBLIGATORIO (seguridad): activa RLS por rol. NO omitir.**
+18. `sql/fase23_mi_estado_y_mis_horas.sql`  (selector entrada/salida al fichar + "Mis horas" del empleado)
+19. `sql/fase20_rls.sql`  ← **ÚLTIMO Y OBLIGATORIO (seguridad): activa RLS por rol. NO omitir.**
 
 > ⚠️ **`sql/fix_permisos_403.sql` es LEGACY: APAGA la seguridad (RLS). No correrlo.** Solo existe como rollback de emergencia. Si alguna vez lo corrés, volvé a correr `fase20_rls.sql` después.
 > ⚠️ `fase10_push_trigger.sql` quedó reemplazado por `fase19_push_seguro.sql` — no correr `fase10`.
