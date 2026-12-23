@@ -4,7 +4,8 @@ import { Icon } from './icons.jsx'
 
 export const NAV = [
   { to: '/', label: 'Inicio', icon: Icon.Home, end: true },
-  { to: '/fichar', label: 'Fichar', icon: Icon.Pin },
+  // Fichar queda oculto en esta empresa: el ingreso/egreso se registra por el
+  // reloj biométrico Hikvision (ver sql/fase_biometrico_reloj.sql), no por celular.
   { to: '/avisos', label: 'Avisos', icon: Icon.Bell, badge: 'avisos' },
   { to: '/solicitudes', label: 'Solicitudes', icon: Icon.Inbox, badge: 'solicitudes' },
   { to: '/equipo', label: 'Mi equipo', icon: Icon.Users, lider: true },
