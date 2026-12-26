@@ -14,12 +14,12 @@ export const EMPRESA = 'Laboratorio San Martín'
 export const APP_NAME = 'ChekApp'
 
 // Proyecto Supabase de ESTA empresa  (Supabase → Settings → API)
-export const SUPABASE_URL = 'PEGAR_URL_SUPABASE_DE_ESTA_EMPRESA'
-export const SUPABASE_ANON_KEY = 'PEGAR_ANON_KEY_DE_ESTA_EMPRESA'
+export const SUPABASE_URL = 'https://vkfeosahfopdwejpacjw.supabase.co'
+export const SUPABASE_ANON_KEY = 'sb_publishable_CLieG751FjpHIIZ9CZAfFg_tfOZCORz'
 
 // Clave PÚBLICA VAPID para las notificaciones push de ESTA empresa.
 // (La privada va SOLO como secret en la Edge Function de Supabase.)
-export const VAPID_PUBLIC = 'PEGAR_VAPID_PUBLIC_DE_ESTA_EMPRESA'
+export const VAPID_PUBLIC = 'BFWMqUkto25OELwBVmL3fBEzYtm_iPm65zxi3SLsdSRae_NSqyKCYqhK6iHuUQx2BfpXrq-LmgOeL3jc76Q8DVo'
 
 // Color de marca de ESTA empresa (para personalizar el reloj por empresa).
 //   COLOR   = principal (botones, links, barra activa)
