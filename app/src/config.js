@@ -24,5 +24,5 @@ export const VAPID_PUBLIC = 'BFWMqUkto25OELwBVmL3fBEzYtm_iPm65zxi3SLsdSRae_NSqyK
 // Color de marca de ESTA empresa (para personalizar el reloj por empresa).
 //   COLOR   = principal (botones, links, barra activa)
 //   COLOR_2 = variante más clara (degradés de botones/logo)
-export const COLOR = '#2c6eb4'
-export const COLOR_2 = '#5a97d4'
+export const COLOR = '#105e84'
+export const COLOR_2 = '#615774'
